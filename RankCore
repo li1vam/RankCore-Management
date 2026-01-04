@@ -1,0 +1,397 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Package, Sparkles, Shield, Zap, FileText, CheckCircle2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+
+export default function Home() {
+  const [agreed, setAgreed] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [currentSection, setCurrentSection] = useState('home');
+
+  const handleAgree = () => {
+    if (agreed) {
+      setShowSuccess(true);
+      setTimeout(() => setShowSuccess(false), 3000);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white overflow-hidden" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+      `}</style>
+      {/* Ambient Background Effects */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-3xl" />
+      </div>
+
+      {/* Navigation Bar */}
+      <nav className="relative border-b border-white/10 backdrop-blur-xl bg-slate-950/50 sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
+            <div className="flex items-center gap-3">
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695ad0102420b67aa8e21b6c/ec437aae4_image.png" 
+                alt="RankCore Logo" 
+                className="w-8 h-8"
+              />
+              <span className="text-xl font-semibold tracking-tight">
+                <span className="text-white">Rank</span>
+                <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">Core</span>
+              </span>
+            </div>
+
+            {/* Navigation Links */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setCurrentSection('home')}
+                className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                  currentSection === 'home'
+                    ? 'bg-white/10 text-white'
+                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                Home
+              </button>
+              <button
+                onClick={() => setCurrentSection('guidelines')}
+                className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                  currentSection === 'guidelines'
+                    ? 'bg-white/10 text-white'
+                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                Guidelines
+              </button>
+              <button
+                onClick={() => setCurrentSection('products')}
+                className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                  currentSection === 'products'
+                    ? 'bg-white/10 text-white'
+                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                Products
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Home Section */}
+      {currentSection === 'home' && (
+        <section className="relative min-h-[70vh] flex items-center justify-center px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-8">
+              <Sparkles className="w-4 h-4 text-purple-400" />
+              <span className="text-sm text-slate-300 font-medium">Roblox Group Management</span>
+            </div>
+
+            {/* Main Title */}
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight mb-6">
+              <span className="bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text text-transparent">
+                Rank
+              </span>
+              <span className="bg-gradient-to-r from-purple-400 via-indigo-400 to-blue-400 bg-clip-text text-transparent">
+                Core
+              </span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+              Powerful tools for managing your Roblox group with precision and ease.
+            </p>
+
+            {/* Decorative Line */}
+            <div className="mt-12 flex items-center justify-center gap-3">
+              <div className="w-12 h-px bg-gradient-to-r from-transparent to-purple-500" />
+              <Shield className="w-5 h-5 text-purple-400" />
+              <div className="w-12 h-px bg-gradient-to-l from-transparent to-purple-500" />
+            </div>
+          </motion.div>
+        </div>
+      </section>
+      )}
+
+      {/* Guidelines Section */}
+      {currentSection === 'guidelines' && (
+      <section className="relative px-6 py-24 border-t border-white/5">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="grid lg:grid-cols-3 gap-8"
+          >
+            {/* Guidelines Content - Takes 2 columns */}
+            <div className="lg:col-span-2">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-white/10">
+                  <FileText className="w-6 h-6 text-blue-400" />
+                </div>
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-white">Contract Rules & Agreement</h2>
+                  <p className="text-slate-500 text-sm mt-1">Please read carefully</p>
+                </div>
+              </div>
+
+              <div className="bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-3xl p-8 space-y-6 max-h-[600px] overflow-y-auto">
+                <p className="text-slate-400 leading-relaxed">
+                  By participating, all members agree to follow the rules below:
+                </p>
+
+                {/* Rule 1 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">1</span>
+                    Respect & Behavior
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>Treat everyone with respect at all times.</li>
+                    <li>No harassment, bullying, hate speech, threats, or discrimination.</li>
+                    <li>Disagreements must stay civil—no personal attacks.</li>
+                  </ul>
+                </div>
+
+                {/* Rule 2 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">2</span>
+                    No Advertising or Self-Promotion
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>No advertising, promoting, or marketing of any kind.</li>
+                    <li>This includes links, servers, social media, products, or services.</li>
+                    <li>Advertising is only allowed with explicit permission from an admin/owner.</li>
+                  </ul>
+                </div>
+
+                {/* Rule 3 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">3</span>
+                    No Bypassing or Exploiting
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>Do not bypass rules, filters, permissions, or moderation systems.</li>
+                    <li>No exploiting loopholes or encouraging others to break rules.</li>
+                    <li>Alternate accounts may not be used to avoid consequences.</li>
+                  </ul>
+                </div>
+
+                {/* Rule 4 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">4</span>
+                    Age-Appropriate Content
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>All content must be appropriate for the allowed age group.</li>
+                    <li>No sexual, graphic, violent, or otherwise inappropriate material.</li>
+                    <li>Keep language and topics suitable for everyone involved.</li>
+                  </ul>
+                </div>
+
+                {/* Rule 5 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">5</span>
+                    Privacy & Safety
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>Do not share personal or private information (yours or others').</li>
+                    <li>No doxxing, impersonation, or invasion of privacy.</li>
+                    <li>Respect boundaries and consent in all interactions.</li>
+                  </ul>
+                </div>
+
+                {/* Rule 6 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">6</span>
+                    Obey Staff & Decisions
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>Follow instructions given by moderators or admins.</li>
+                    <li>Do not argue publicly about moderation actions.</li>
+                    <li>Concerns can be raised respectfully through proper channels.</li>
+                  </ul>
+                </div>
+
+                {/* Rule 7 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">7</span>
+                    No Spam or Disruption
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>No spamming, flooding, or intentionally disrupting activities.</li>
+                    <li>Keep content relevant to the space or project.</li>
+                  </ul>
+                </div>
+
+                {/* Rule 8 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">8</span>
+                    Consequences
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>Breaking rules may result in warnings, mutes, removal, or bans.</li>
+                    <li>Repeated or severe violations may lead to permanent removal.</li>
+                    <li>Staff decisions are final.</li>
+                  </ul>
+                </div>
+
+                {/* Rule 9 */}
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-sm">9</span>
+                    Agreement
+                  </h3>
+                  <ul className="space-y-1 text-slate-400 text-sm ml-8 list-disc">
+                    <li>Participation means you understand and agree to follow these rules.</li>
+                    <li>Rules may be updated, and continued participation means acceptance of changes.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Agreement Box - Takes 1 column */}
+            <div className="lg:col-span-1">
+              <div className="sticky top-8">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  className="relative group"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-3xl blur-xl opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative bg-white/[0.05] backdrop-blur-sm border border-white/10 rounded-3xl p-8">
+                    <div className="text-center mb-6">
+                      <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-white/10 mb-4">
+                        <Shield className="w-8 h-8 text-blue-400" />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-2">Agreement Required</h3>
+                      <p className="text-slate-400 text-sm">You must accept the terms to continue</p>
+                    </div>
+
+                    <div className="space-y-6">
+                      {/* Checkbox Agreement */}
+                      <div className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-white/20 transition-colors cursor-pointer"
+                           onClick={() => setAgreed(!agreed)}>
+                        <Checkbox 
+                          checked={agreed}
+                          onCheckedChange={setAgreed}
+                          className="mt-1 border-slate-600 data-[state=checked]:bg-purple-600 data-[state=checked]:border-purple-600"
+                        />
+                        <label className="text-sm text-slate-300 leading-relaxed cursor-pointer">
+                          I have read and agree to all the contract rules and guidelines listed above
+                        </label>
+                      </div>
+
+                      {/* Submit Button */}
+                      <Button
+                        onClick={handleAgree}
+                        disabled={!agreed}
+                        className={`w-full h-12 rounded-xl font-semibold transition-all duration-300 ${
+                          agreed 
+                            ? 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg shadow-purple-500/30' 
+                            : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                        }`}
+                      >
+                        {agreed ? 'Confirm Agreement' : 'Please Accept Terms'}
+                      </Button>
+
+                      {/* Success Message */}
+                      {showSuccess && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          className="flex items-center gap-2 p-4 rounded-xl bg-green-500/10 border border-green-500/30"
+                        >
+                          <CheckCircle2 className="w-5 h-5 text-green-400" />
+                          <p className="text-sm text-green-400 font-medium">Agreement accepted!</p>
+                        </motion.div>
+                      )}
+
+                      {/* Info Text */}
+                      <p className="text-xs text-slate-500 text-center leading-relaxed">
+                        By clicking confirm, you acknowledge that you have read, understood, and agree to be bound by these terms.
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+      )}
+
+      {/* Products Section */}
+      {currentSection === 'products' && (
+      <section className="relative px-6 py-24 border-t border-white/5">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+          >
+            {/* Section Header */}
+            <div className="flex items-center gap-4 mb-12">
+              <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border border-white/10">
+                <Package className="w-6 h-6 text-purple-400" />
+              </div>
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold text-white">Products</h2>
+                <p className="text-slate-500 text-sm mt-1">Our available offerings</p>
+              </div>
+            </div>
+
+            {/* Not In Use Card */}
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="relative bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-3xl p-12 text-center">
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-800/50 border border-white/10 mb-6">
+                  <Zap className="w-8 h-8 text-amber-400" />
+                </div>
+                <h3 className="text-2xl font-semibold text-slate-300 mb-3">Not In Use</h3>
+                <p className="text-slate-500 max-w-md mx-auto">
+                  We're currently working on exciting new products. Stay tuned!
+                </p>
+                
+                {/* Status Indicator */}
+                <div className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30">
+                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                  <span className="text-sm text-amber-400">In Development</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+      )}
+
+      {/* Footer */}
+      <footer className="relative px-6 py-12 border-t border-white/5">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-slate-600 text-sm">
+            © {new Date().getFullYear()} RankCore. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
